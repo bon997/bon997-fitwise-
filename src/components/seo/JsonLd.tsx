@@ -1,4 +1,5 @@
 import { isValidElement, type ReactNode } from "react";
+import { normalizeAppUrl } from "@/lib/app-url";
 
 /** Structured data for search engines. `<` is escaped so text can never close the script tag. */
 export function JsonLd({ data }: { data: object }) {
@@ -19,4 +20,4 @@ export function plainText(node: ReactNode): string {
 }
 
 /** Public address of the site, for absolute URLs in structured data. */
-export const siteUrl = () => (process.env.APP_URL?.trim().replace(/\/+$/, "") || "https://jobfitwise.se");
+export const siteUrl = () => normalizeAppUrl(process.env.APP_URL) ?? "https://jobfitwise.se";
