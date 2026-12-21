@@ -10,6 +10,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { one, sql } from "./db";
 import type { UserRow } from "./data";
+import { normalizeAppUrl } from "./app-url";
 
 const AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 // Overridable outside production only, so the callback can be tested against a local fake.
@@ -34,7 +35,7 @@ export function googleConfig() {
 
 /** Public base URL of the app. Set APP_URL in production so it matches the redirect URI registered with Google. */
 export function appUrl(req: Request): string {
-  return (process.env.APP_URL?.trim() || new URL(req.url).origin).replace(/\/+$/, "");
+  return normalizeAppUrl(process.env.APP_URL) ?? new URL(req.url).origin;
 }
 
 export const redirectUri = (req: Request) => `${appUrl(req)}/api/auth/google/callback`;
